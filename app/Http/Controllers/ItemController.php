@@ -9,11 +9,10 @@ class ItemController extends Controller
 {
     // TODO: implement the five REST actions per the README contract.
 
-    public function index()
-    {
-        return response()->json(['error' => 'not implemented'], 501);
-    }
-
+   public function index()
+{
+    return response()->json(['data' => Item::all()], 200);
+}
     public function store(Request $request)
     {
         return response()->json(['error' => 'not implemented'], 501);
