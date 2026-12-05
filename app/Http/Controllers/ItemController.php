@@ -13,10 +13,18 @@ class ItemController extends Controller
 {
     return response()->json(['data' => Item::all()], 200);
 }
-    public function store(Request $request)
-    {
-        return response()->json(['error' => 'not implemented'], 501);
-    }
+   public function store(Request $request)
+{
+    $validated = $request->validate([
+        'name' => 'required|string',
+        'price' => 'required|numeric|min:0',
+        'stock' => 'required|integer|min:0'
+    ]);
+
+    $item = Item::create($validated);
+
+    return response()->json($item, 201);
+}
 
     public function show(string $id)
     {
