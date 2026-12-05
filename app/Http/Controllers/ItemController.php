@@ -48,8 +48,12 @@ class ItemController extends Controller
     return response()->json($item, 200);
 }
 
-    public function destroy(string $id)
-    {
-        return response()->json(['error' => 'not implemented'], 501);
-    }
+   public function destroy(string $id)
+{
+    $item = Item::findOrFail($id);
+
+    $item->delete();
+
+    return response()->json(['message' => 'Item deleted'], 200);
+}
 }
