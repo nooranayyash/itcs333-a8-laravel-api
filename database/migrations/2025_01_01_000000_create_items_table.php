@@ -22,9 +22,3 @@ return new class extends Migration
         Schema::dropIfExists('items');
     }
 };
-
-    public function down(): void
-    {
-        Schema::dropIfExists('items');
-    }
-};
