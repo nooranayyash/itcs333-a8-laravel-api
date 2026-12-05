@@ -33,10 +33,20 @@ class ItemController extends Controller
     return response()->json($item, 200);
 }
 
-    public function update(Request $request, string $id)
-    {
-        return response()->json(['error' => 'not implemented'], 501);
-    }
+   public function update(Request $request, string $id)
+{
+    $item = Item::findOrFail($id);
+
+    $validated = $request->validate([
+        'name' => 'required|string',
+        'price' => 'required|numeric|min:0',
+        'stock' => 'required|integer|min:0'
+    ]);
+
+    $item->update($validated);
+
+    return response()->json($item, 200);
+}
 
     public function destroy(string $id)
     {
