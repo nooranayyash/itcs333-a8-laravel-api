@@ -26,10 +26,12 @@ class ItemController extends Controller
     return response()->json($item, 201);
 }
 
-    public function show(string $id)
-    {
-        return response()->json(['error' => 'not implemented'], 501);
-    }
+   public function show(string $id)
+{
+    $item = Item::findOrFail($id);
+
+    return response()->json($item, 200);
+}
 
     public function update(Request $request, string $id)
     {
